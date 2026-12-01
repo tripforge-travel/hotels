@@ -13,9 +13,9 @@ pdb:
   enabled: true
   minAvailable: 1
 env:
-  DB_HOST: __RDS_ENDPOINT__
+  DB_HOST: assay-perf.cbgo4msoq86y.us-east-2.rds.amazonaws.com
   DB_NAME: hotels_perf
-  MONGO_URI: mongodb://__DOCDB_ENDPOINT__:27017/hotels?tls=true&replicaSet=rs0&readPreference=secondaryPreferred&retryWrites=false
+  MONGO_URI: mongodb://tripforge-perf.cluster-cbgo4msoq86y.us-east-2.docdb.amazonaws.com:27017/hotels?tls=true&replicaSet=rs0&readPreference=secondaryPreferred&retryWrites=false
 config:
   catalog:
     seed:
