@@ -1,7 +1,7 @@
 # hotels: perf environment (namespace tripforge-shopping).
 image:
   repository: __ECR_REGISTRY__/tripforge/hotels
-  tag: 0.1.0-51f7c13
+  tag: 0.1.0-1bcbd0a
 replicas: 2
 resources:
   requests:
