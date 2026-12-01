@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: hotels
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:hotels}
+    username: ${DB_USERNAME:hotels}
+    password: ${DB_PASSWORD:hotels}
+  jpa:
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/hotels}
+      database: hotels
+      auto-index-creation: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: ${spring.application.name}
+      auto-offset-reset: earliest
+
+# DocumentDB credentials and CA bundle (see DocumentDbConfig).
+tripforge:
+  mongo:
+    username: ${MONGO_USERNAME:}
+    password: ${MONGO_PASSWORD:}
+    auth-source: admin
+    tls-ca-file: ${MONGO_TLS_CA_FILE:}
+
+holds:
+  ttl: 15m
+  sweep-interval: PT1M
+  sweep-batch: 500
+
+catalog:
+  seed:
+    enabled: true
+    cities: 10
+    hotels: 200
+    random-seed: 42
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  info:
+    git:
+      mode: simple
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        http.client.requests: true

@@ -1,0 +1,25 @@
+# hotels: common values for the tripforge-service chart.
+service:
+  name: hotels
+  team: shopping
+  port: 8080
+
+chart:
+  version: 0.1.0
+
+# DocumentDB TLS: the platform's AWS CA bundle, mounted at /certs/rds-ca.pem.
+caBundle:
+  enabled: true
+
+env:
+  DB_PORT: "5432"
+  MONGO_TLS_CA_FILE: /certs/rds-ca.pem
+
+# Spring configuration (mounted as /config/application.yaml, on top of the jar's application.yaml).
+config:
+  holds:
+    ttl: 15m
+    sweep-interval: PT1M
+  catalog:
+    seed:
+      enabled: true
